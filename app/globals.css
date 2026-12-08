@@ -408,8 +408,14 @@ video {
 }
 
 .nav-cta {
-  padding: 0.45rem 0.8rem;
-  border: 1px solid var(--line-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--red);
+  color: #000;
+  border: 1px solid var(--red);
+  font-weight: 600;
   transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
 
@@ -1080,8 +1086,7 @@ video {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 4.6;
-  /* multiply turns the white studio backdrop into graphite with a red bleed */
-  background: radial-gradient(120% 90% at 85% 0%, #7a1d16 0%, #3b3b40 55%, #2a2a2e 100%);
+  background: var(--bg-2);
 }
 
 .duo img {
@@ -1089,8 +1094,7 @@ video {
   height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
-  filter: grayscale(1) contrast(1.15) brightness(1.05);
-  mix-blend-mode: multiply;
+  filter: saturate(0.9) contrast(1.05);
   transition: filter 0.8s var(--ease), scale 1.2s var(--ease);
 }
 
@@ -1099,12 +1103,12 @@ video {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px);
   pointer-events: none;
 }
 
 .about-photo:hover .duo img {
-  filter: grayscale(0.4) contrast(1.2) brightness(1.1);
+  filter: saturate(1) contrast(1.08);
   scale: 1.04;
 }
 

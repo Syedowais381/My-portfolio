@@ -13,7 +13,7 @@ export default function About() {
           <Reveal className="about-photo">
             <div className="duo">
               <Image
-                src="/photos/headshot.jpg"
+                src="/photos/headshot-dark.jpg"
                 alt="Portrait of Syed Owais Quadri"
                 width={1000}
                 height={1139}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Clock from "@/components/Clock";
+import { ArrowUpRight } from "@/components/Icons";
 import Scramble from "@/components/Scramble";
 import { SITE } from "@/lib/content";
 
@@ -67,8 +68,9 @@ export default function Nav() {
           <span className="nav-time">
             KLB <Clock zone={SITE.timezone} /> IST
           </span>
-          <a className="nav-cta" href={SITE.socials.resume} target="_blank" rel="noreferrer" data-scramble-host>
-            <Scramble text="RESUME" />
+          <a className="nav-cta" href={`mailto:${SITE.email}`} title={SITE.email} data-scramble-host>
+            <Scramble text="CONNECT" />
+            <ArrowUpRight size={13} />
           </a>
         </div>
 

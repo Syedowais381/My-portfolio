@@ -1,60 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-type Variant = "up" | "down" | "left" | "right" | "scale" | "blur";
-
-type RevealProps = {
+type Props = {
   children: React.ReactNode;
   className?: string;
-  delayMs?: number;
-  variant?: Variant;
-  threshold?: number;
-  as?: "div" | "li" | "article" | "section";
+  delay?: number;
+  as?: "div" | "li" | "section" | "article" | "p" | "span" | "h2";
 };
 
-export default function Reveal({
-  children,
-  className,
-  delayMs = 0,
-  variant = "up",
-  threshold = 0.14,
-  as: Tag = "div",
-}: RevealProps) {
+/** Adds `is-in` once the element scrolls into view. All motion lives in CSS. */
+export default function Reveal({ children, className, delay = 0, as: Tag = "div" }: Props) {
   const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
+    if (!node) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          node.classList.add("is-in");
+          io.disconnect();
+        }
       },
-      { threshold, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
     );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [threshold]);
-
-  const classes = ["reveal", `reveal-${variant}`, visible ? "is-visible" : "", className ?? ""]
-    .filter(Boolean)
-    .join(" ");
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <Tag
       ref={ref as React.Ref<never>}
-      className={classes}
-      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`rv ${className ?? ""}`.trim()}
+      style={{ "--d": `${delay}ms` } as React.CSSProperties}
     >
       {children}
     </Tag>

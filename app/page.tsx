@@ -1,30 +1,27 @@
-import Marquee from "@/components/Marquee";
-import Navbar from "@/components/Navbar";
-import AutomationSection from "@/components/sections/AutomationSection";
-import ContactSection from "@/components/sections/ContactSection";
-import DsaSection from "@/components/sections/DsaSection";
-import ExpertiseSection from "@/components/sections/ExpertiseSection";
-import Footer from "@/components/sections/Footer";
-import FreelanceProjectsSection from "@/components/sections/FreelanceProjectsSection";
-import HeroSection from "@/components/sections/HeroSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import { STACK_TICKER } from "@/lib/site-data";
+import Nav from "@/components/Nav";
+import About from "@/components/sections/About";
+import Contact from "@/components/sections/Contact";
+import Experience from "@/components/sections/Experience";
+import Hero from "@/components/sections/Hero";
+import Stack from "@/components/sections/Stack";
+import Systems from "@/components/sections/Systems";
+import Ticker from "@/components/sections/Ticker";
+import Work from "@/components/sections/Work";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <Nav />
       <main>
-        <HeroSection />
-        <Marquee items={STACK_TICKER} />
-        <ExpertiseSection />
-        <FreelanceProjectsSection />
-        <ProjectsSection />
-        <AutomationSection />
-        <DsaSection />
-        <ContactSection />
+        <Hero />
+        <Ticker />
+        <About />
+        <Experience />
+        <Work />
+        <Systems />
+        <Stack />
       </main>
-      <Footer />
+      <Contact />
     </>
   );
 }

@@ -1,74 +1,67 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
-import Atmosphere from "@/components/Atmosphere";
-import CursorGlow from "@/components/CursorGlow";
-import ScrollProgress from "@/components/ScrollProgress";
+import { Archivo, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import Cursor from "@/components/Cursor";
+import Preloader from "@/components/Preloader";
 import "./globals.css";
 
-const displayFont = Bricolage_Grotesque({
+const display = Archivo({
   subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--f-display",
+  axes: ["wdth"],
   display: "swap",
 });
 
-const bodyFont = Manrope({
+const body = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
+  variable: "--f-body",
   display: "swap",
 });
 
-const monoFont = JetBrains_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500", "600"],
+  variable: "--f-mono",
   display: "swap",
 });
 
-const accentFont = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-accent",
-  weight: "400",
-  style: "italic",
-  display: "swap",
-});
+const title = "Syed Owais Quadri — Software Engineer";
+const description =
+  "Software engineer building backend systems, API integrations and automation. Java 21 / Spring Boot, Next.js, PostgreSQL, Docker, n8n.";
 
 export const metadata: Metadata = {
-  title: "Syed Owais Quadri | Full-Stack Developer & Automation Specialist",
-  description:
-    "Full-Stack Developer and Automation Specialist. I build React + Spring Boot applications and design automation systems using GHL, n8n, Make, Zapier, and Airtable.",
+  metadataBase: new URL("https://syed-owais.vercel.app"),
+  title,
+  description,
   openGraph: {
-    title: "Syed Owais Quadri | Full-Stack Developer & Automation Specialist",
-    description:
-      "Production web systems and automation architecture — React, Next.js, Spring Boot, n8n, Make, and GoHighLevel.",
+    title,
+    description,
     type: "website",
+    images: [{ url: "/photos/desk-red.jpg", width: 1100, height: 1956 }],
   },
+  twitter: { card: "summary_large_image", title, description, images: ["/photos/desk-red.jpg"] },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
-  themeColor: "#05070c",
+  themeColor: "#0b0b0c",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/* Skip the boot screen on repeat visits / reduced motion, before first paint. */
+const bootScript = `try{if(sessionStorage.getItem('booted')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('booted','skip-boot')}}catch(e){}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://cdn.simpleicons.org" />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <noscript>
+          <style>{`.boot{display:none!important}.intro,.intro-photo,.hn-ch,.rv{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+        </noscript>
       </head>
-      <body
-        className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} ${accentFont.variable}`}
-      >
-        <Atmosphere />
-        <CursorGlow />
-        <ScrollProgress />
+      <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
+        <Preloader />
+        <Cursor />
+        <div className="grain" aria-hidden="true" />
         {children}
       </body>
     </html>
